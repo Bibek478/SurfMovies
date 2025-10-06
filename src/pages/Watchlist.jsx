@@ -1,7 +1,9 @@
+import { useNavigate } from 'react-router-dom';
 import { useWatchlist } from '../context/WatchlistContext';
 import MovieCard from '../components/MovieCard';
 
 const Watchlist = () => {
+  const navigate = useNavigate();
   const { watchlist } = useWatchlist();
 
   return (
@@ -16,11 +18,19 @@ const Watchlist = () => {
         </header>
 
         <section className="all-movies">
-          <h2>
-            {watchlist.length > 0 
-              ? `${watchlist.length} ${watchlist.length === 1 ? 'Movie' : 'Movies'} in Watchlist` 
-              : 'No Movies in Watchlist'}
-          </h2>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0 mb-4">
+            <h2>
+              {watchlist.length > 0 
+                ? `${watchlist.length} ${watchlist.length === 1 ? 'Movie' : 'Movies'} in Watchlist` 
+                : 'No Movies in Watchlist'}
+            </h2>
+            <button
+              onClick={() => navigate('/')}
+              className="px-4 sm:px-6 py-2 rounded-lg font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors text-sm sm:text-base whitespace-nowrap"
+            >
+              ← Back to Home
+            </button>
+          </div>
 
           {watchlist.length > 0 ? (
             <ul>
