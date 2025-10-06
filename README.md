@@ -12,7 +12,7 @@ A React-based movie discovery application built with Vite and Tailwind CSS. User
 
 1. **Clone the repository:**
    ```
-   git clone https://github.com/Bibek478/Movies.git
+   git clone https://github.com/Bibek478/SurfMovies.git
    cd Movies
    ```
 
