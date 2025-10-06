@@ -4,7 +4,7 @@ import Watchlist from './pages/Watchlist';
 
 const App = () => {
   return (
-    <Router basename="/Movies">
+    <Router basename="/">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/watchlist" element={<Watchlist />} />
